@@ -1,0 +1,40 @@
+class book:
+    def __init__(self,title,author,pages):
+        self.title=title
+        self.author=author
+        self.pages=pages
+        self.available=True
+        
+    def display_info(self):
+        print("title name:-",self.title)
+        print("author name:-",self.author)
+        print("no.pages:-",self.pages)
+        print("avability:-",self.available)
+        
+    def borrow_book(self):
+        if self.available:
+            self.available=False
+            print(f"you brrowed the book'{self.title}'.")
+        else:
+            print(f"the book'{self.title}' already brrowed")
+            
+    def retrun_book(self):
+        if self.available:
+            self.available=True
+            print(f"you have retrun{self.title}")
+        else:
+            print(f"the book {self.title}is not brrowed")
+
+book1 = book("The Alchemist", "Paulo Coelho", 208)
+book2 = book("1984", "George Orwell", 328)
+
+book1.display_info()
+book2.display_info()
+
+book1.borrow_book()
+book1.borrow_book()
+
+book1.retrun_book()
+
+book1.display_info()
+book2.display_info()
